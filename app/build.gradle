@@ -6,10 +6,15 @@ plugins {
 android {
     signingConfigs {
         debug {
-            storeFile file('/Users/e-solution/Documents/signkeys/androids/pln.keystore')
-            storePassword 'n4t4l14cut3'
-            keyAlias 'pln'
-            keyPassword 'n4t4l14cut3'
+            // Use the custom keystore only where it exists; otherwise (e.g. CI)
+            // Gradle falls back to the auto-generated default debug keystore.
+            def customKeystore = file('/Users/e-solution/Documents/signkeys/androids/pln.keystore')
+            if (customKeystore.exists()) {
+                storeFile customKeystore
+                storePassword 'n4t4l14cut3'
+                keyAlias 'pln'
+                keyPassword 'n4t4l14cut3'
+            }
         }
     }
     namespace 'com.esolution.printserver'
